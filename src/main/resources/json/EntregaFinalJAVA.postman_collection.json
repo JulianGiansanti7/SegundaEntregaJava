@@ -531,6 +531,36 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "Crear un Comprobante",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"cliente\": {\r\n    \"clienteid\": 1\r\n  },\r\n  \"lineas\": [\r\n    {\r\n      \"cantidad\": 1,\r\n      \"producto\": {\r\n        \"productoid\": 1\r\n      }\r\n    }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/comprobantes/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"comprobantes",
+						"create"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }

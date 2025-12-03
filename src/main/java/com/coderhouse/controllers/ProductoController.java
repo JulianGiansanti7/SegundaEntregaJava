@@ -19,6 +19,10 @@ import com.coderhouse.models.Producto;
 import com.coderhouse.responses.ErrorResponse;
 import com.coderhouse.services.ProductoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 @RestController
 @RequestMapping("/api/productos")
 public class ProductoController {
@@ -26,6 +30,11 @@ public class ProductoController {
 	@Autowired
 	private ProductoService svc;
 	
+	@Operation(
+            summary = "Obtener todos los productos",
+            description = "Devuelve un listado con todos los productos."
+    )
+    @ApiResponse(responseCode = "200", description = "Listado obtenido con éxito")
 	@GetMapping
 	public ResponseEntity<List<Producto>> getAllProductos(){
 		try {
@@ -36,6 +45,14 @@ public class ProductoController {
 		}
 	} 
 	
+	@Operation(
+            summary = "Obtener producto por ID",
+            description = "Devuelve el producto con el ID solicitado."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Producto encontrado"),
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado")
+    })
 	@GetMapping("/{productoId}")
 	public ResponseEntity<Producto> getProductoById(@PathVariable Long productoId) {
 		try {
@@ -49,6 +66,14 @@ public class ProductoController {
 		
 	}
 	
+	@Operation(
+            summary = "Crear nuevo producto",
+            description = "Crea un nuevo producto especificando los datos en el body."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Producto creado"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos")
+    })
 	@PostMapping ("/create")
 	public ResponseEntity<?> createProducto(@RequestBody Producto producto) {
 		try {
@@ -62,6 +87,14 @@ public class ProductoController {
 		}
 	}
 	
+	@Operation(
+            summary = "Actualizar un producto",
+            description = "Actualiza un producto existente según su ID."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Producto actualizado"),
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado")
+    })
 	@PutMapping("/{productoId}")
 	public ResponseEntity<Producto> updateProductoById(
 			@PathVariable Long productoId, @RequestBody Producto productoActualizado) {
@@ -75,6 +108,14 @@ public class ProductoController {
 		}
 	}
 	
+	@Operation(
+            summary = "Eliminar producto",
+            description = "Elimina un producto según su ID."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Producto eliminado"),
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado")
+    })
 	@DeleteMapping("/{productoId}")
 	public ResponseEntity<Void> deleteProductoById(@PathVariable Long productoId){
 		try {

@@ -18,6 +18,10 @@ import com.coderhouse.models.Categoria;
 import com.coderhouse.responses.ErrorResponse;
 import com.coderhouse.services.CategoriaService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 @RestController
 @RequestMapping("/api/categoria")
 public class CategoriaController {
@@ -25,6 +29,11 @@ public class CategoriaController {
 	@Autowired
 	private CategoriaService svc;
 	
+	@Operation(
+            summary = "Obtener todas las categorías",
+            description = "Devuelve una lista con todas las categorías existentes."
+    )
+    @ApiResponse(responseCode = "200", description = "Listado devuelto con éxito")
 	@GetMapping
 	public ResponseEntity<List<Categoria>> getAllCategorias(){
 		try {
@@ -35,6 +44,14 @@ public class CategoriaController {
 		}
 	}
 	
+	 @Operation(
+	            summary = "Obtener una categoría por ID",
+	            description = "Devuelve la categoría correspondiente al ID indicado."
+	    )
+	    @ApiResponses({
+	            @ApiResponse(responseCode = "200", description = "Categoría encontrada"),
+	            @ApiResponse(responseCode = "404", description = "No existe la categoría")
+	    })
 	@GetMapping("/{categoriaId}")
 	public ResponseEntity<Categoria> getCategoriaById(@PathVariable Long categoriaId){
 		try {
@@ -47,6 +64,14 @@ public class CategoriaController {
 		}
 	}
 	
+	 @Operation(
+	            summary = "Crear nueva categoría",
+	            description = "Permite crear una nueva categoría enviando los datos en el body."
+	    )
+	    @ApiResponses({
+	            @ApiResponse(responseCode = "201", description = "Categoría creada"),
+	            @ApiResponse(responseCode = "400", description = "Datos inválidos")
+	    })
 	@PostMapping ("/create")
 	public ResponseEntity<?> createCategoria(@RequestBody Categoria categoria) {
 		try {
@@ -60,6 +85,14 @@ public class CategoriaController {
 		}
 	}
 	
+	 @Operation(
+	            summary = "Actualizar una categoría existente",
+	            description = "Actualiza una categoría identificada por su ID."
+	    )
+	    @ApiResponses({
+	            @ApiResponse(responseCode = "200", description = "Categoría actualizada"),
+	            @ApiResponse(responseCode = "404", description = "No existe la categoría")
+	    })
 	@PutMapping("/{categoriaId}")
 	public ResponseEntity<Categoria> updateCategoriaById(
 			@PathVariable Long categoriaId, @RequestBody Categoria categoriaActualizada){
@@ -73,6 +106,14 @@ public class CategoriaController {
 		}
 	}
 	
+	 @Operation(
+	            summary = "Eliminar una categoría",
+	            description = "Elimina una categoría por su ID."
+	    )
+	    @ApiResponses({
+	            @ApiResponse(responseCode = "204", description = "Categoría eliminada"),
+	            @ApiResponse(responseCode = "404", description = "No existe la categoría")
+	    })
 	@DeleteMapping("/{categoriaId}")
 	public ResponseEntity<Void> deleteCategoriaById(@PathVariable Long categoriaId){
 		try {
